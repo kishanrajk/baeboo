@@ -1,14 +1,11 @@
-const mongoose = require('mongoose');
+const Datastore = require('nedb-promises');
+const path = require('path');
 
-const productSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  category: { type: String, required: true }, // e.g. "Onesie", "Romper"
-  size: { type: String }, // e.g. "3-6M"
-  color: { type: String },
-  purchase_price: { type: Number, required: true },
-  selling_price: { type: Number, required: true },
-  stock_quantity: { type: Number, default: 0 },
-  low_stock_threshold: { type: Number, default: 5 }
-}, { timestamps: true });
+// Create or load the local database file automatically
+const Product = Datastore.create({
+  filename: path.join(process.cwd(), 'data/products.db'),
+  autoload: true,
+  timestampData: true // Automatically adds createdAt and updatedAt fields
+});
 
-module.exports = mongoose.model('Product', productSchema);
+module.exports = Product;

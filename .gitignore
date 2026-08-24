@@ -1,2 +1,6 @@
 node_modules/
 .env
+*.exe
+backend/.wwebjs_auth/
+backend/.wwebjs_cache/
+backend/data/

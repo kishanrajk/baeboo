@@ -4,11 +4,13 @@ echo ==================================================
 echo         BAEBOO RETAIL ERP - OFFLINE KIOSK
 echo ==================================================
 echo.
-echo Starting secure local server on port 5000...
+echo Starting secure local server...
 echo.
 echo DO NOT CLOSE THIS BLACK WINDOW WHILE USING BAEBOO.
 echo.
 cd backend
-start http://localhost:5000
-node server.js
+taskkill /IM baeboo-backend.exe /F 2>NUL
+taskkill /IM node.exe /F 2>NUL
+start "" "http://localhost:5000"
+baeboo-backend.exe
 pause
